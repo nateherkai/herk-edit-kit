@@ -65,3 +65,25 @@ are present. For inline compositions, check timing manually. Review Studio, then
 render a draft. Inspect encoded frames at hero moments and transitions, and
 listen at joins. Fix problems and write VERIFY.md before a standard render.
 Publication is a separate action requiring the student's instruction.
+
+## 6. Verify saved YouTube metadata
+
+Follow this step for every YouTube upload, including private, unlisted,
+scheduled, and public videos. Use the channel's metadata checklist when one
+exists.
+
+1. Include **Studio Tags** in the upload copy. List the intended tags or
+   explicitly record that the field should be empty. Keep description hashtags
+   in the description.
+2. Save the upload in YouTube Studio. Reopen that video from **Content**, open
+   **Details → Show more → Tags**, and compare the saved field with the upload
+   copy. If they differ, correct the field, save, and reopen it again.
+3. Record the Studio edit URL and the exact saved tags in the video's upload
+   receipt or **VERIFY.md**. If the tags were intentionally omitted, record
+   that you reopened the video and confirmed the field was empty. Leave this
+   check pending when you cannot verify the saved field.
+
+Include both fields in the receipt.
+
+- Studio edit URL
+- Saved Studio Tags, or confirmed intentionally empty
