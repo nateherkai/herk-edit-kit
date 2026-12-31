@@ -13,6 +13,7 @@ renders/
 **/assets/
 tmp/
 archives/
+/tools/whisper/
 *.mp4
 *.mov
 *.mkv

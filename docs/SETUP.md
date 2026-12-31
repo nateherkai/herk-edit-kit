@@ -20,8 +20,9 @@ The left glass template needs your own `assets/source.mp4` with an audio stream.
 Codex reads AGENTS.md and discovers `.agents/skills/`. Trust the project in Codex
 if you want its project settings loaded. Restart if the skills do not appear.
 Claude Code reads CLAUDE.md and `.claude/skills/`. Neither runtime needs a special
-MCP server for local editing. The root `npm run check` validates the distribution;
-it does not lint personal work under video-projects.
+MCP server for local editing. The root `npm run check` validates the distribution.
+It skips personal work under `video-projects/` and the local Whisper installation
+under `tools/whisper/`. Keep the Whisper installation out of Git.
 
 To update a skill, edit `.claude/skills/<name>/`, run `npm run sync:skills`, and
 then `npm run check:skills`. No Windows symlink privileges are needed.

@@ -7,7 +7,26 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let errors = 0;
 const fail = message => { console.error(message); errors++; };
 const ignore = new Set(['node_modules', '.git', 'video-projects', 'raw-media', 'tmp', 'archives', 'renders']);
-function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(e => ignore.has(e.name) || e.name === '.env' ? [] : e.isDirectory() ? walk(join(dir,e.name)) : [join(dir,e.name)]); }
+const localWhisperPath = 'tools/whisper';
+const localWhisperDir = join(root, localWhisperPath);
+
+function walk(dir) {
+  if (dir === localWhisperDir) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (ignore.has(entry.name) || entry.name === '.env') return [];
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? walk(path) : [path];
+  });
+}
+
+if (existsSync(localWhisperDir) && existsSync(join(root, '.git'))) {
+  const tracked = spawnSync('git', ['ls-files', '--', localWhisperPath], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  if (tracked.status !== 0) fail(`Could not check Git tracking for ${localWhisperPath}`);
+  else if (tracked.stdout) fail(`Local Whisper installation contains tracked files: ${localWhisperPath}`);
+}
 const files = walk(root);
 // Explicitly approved public exports; other media remains excluded.
 const publicMedia = new Set([
